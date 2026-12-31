@@ -1,0 +1,19 @@
+{
+  "name": "agent-skills-directory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Searchable index of public agent skills (SKILL.md) on GitHub",
+  "type": "module",
+  "license": "MIT",
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "scripts": {
+    "crawl": "node scripts/crawl.mjs --max-requests 550 --minutes 60",
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/validate.mjs",
+    "deploy": "bash scripts/deploy.sh",
+    "daily": "bash scripts/daily.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

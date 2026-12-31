@@ -1,0 +1,19 @@
+node_modules/
+*.log
+*.tmp
+
+# Built site and listing data: published on the gh-pages branch by scripts/deploy.sh, not kept on main
+_site/
+_site.tmp/
+_site.old/
+data/listings.jsonl
+data/shards/
+data/search/
+data/cols.json
+data/meta.json
+/index.html
+/sitemap.xml
+/llms.txt
+
+# Daily job logs and lock
+.daily/

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Skills Directory: search {{COUNT}} public SKILL.md skills on GitHub</title>
+<meta name="description" content="Search {{COUNT}} public agent skills (SKILL.md files) from {{REPOS}} GitHub repositories. Filter by license, stars and safety flags, then open the source. Free, no sign-up.">
+<meta name="author" content="Muhammad Asim Saleem">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://asimcreative.github.io/agent-skills-directory/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agent Skills Directory">
+<meta property="og:title" content="Agent Skills Directory: search {{COUNT}} public SKILL.md skills on GitHub">
+<meta property="og:description" content="A searchable index of public agent skills found on GitHub. Every listing links to its original author.">
+<meta property="og:url" content="https://asimcreative.github.io/agent-skills-directory/">
+<meta property="og:image" content="https://asimcreative.github.io/agent-skills-directory/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Agent Skills Directory search page">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/agent-skills-directory/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b3a6b'/%3E%3Ccircle cx='14' cy='14' r='6.5' stroke='white' stroke-width='3' fill='none'/%3E%3Cpath d='M19 19l6 6' stroke='white' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/agent-skills-directory/sitemap.xml">
+<link rel="preload" href="data/meta.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="intro">
+      <p class="crumbs"><a href="https://www.asimsaleem.dev">asimsaleem.dev</a> / <a href="https://asimcreative.github.io/">Open source</a><span class="here"> / Agent Skills Directory</span></p>
+      <h1>Agent Skills Directory</h1>
+      <p class="lead">Search <strong><span data-count>{{COUNT}}</span> public agent skills</strong> (SKILL.md files) from <span data-repos>{{REPOS}}</span> GitHub repositories. Every listing links to its original author.</p>
+      <p class="updated">Index updated <time data-updated>{{UPDATED}}</time>. New skills are added by a daily crawl.</p>
+    </div>
+    <form class="searchbox" role="search" action="./" method="get" id="search-form">
+      <label for="q" class="sr">Search skills</label>
+      <input id="q" name="q" type="search" placeholder="Search skills, e.g. pdf, playwright, seo audit" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <button type="submit">Search</button>
+    </form>
+    <button type="button" class="theme" id="theme" aria-label="Switch light or dark theme" title="Light or dark theme"><span aria-hidden="true">◐</span></button>
+  </div>
+</header>
+
+<main>
+  <div class="controls wrap" id="controls">
+    <label>License <select id="f-license"><option value="">Any license</option></select></label>
+    <label>Stars <select id="f-stars"><option value="0">Any</option><option value="1">1+</option><option value="10">10+</option><option value="50">50+</option><option value="100">100+</option><option value="500">500+</option><option value="1000">1,000+</option></select></label>
+    <label>Flags <select id="f-flags"><option value="">Any</option><option value="none">No flags</option><option value="only">Flagged only</option></select></label>
+    <label class="check"><input type="checkbox" id="f-mp"> Plugin marketplace</label>
+    <label>Sort <select id="f-sort"><option value="best">Best match</option><option value="stars">Most stars</option><option value="recent">Recently pushed</option></select></label>
+    <p class="status" id="status" aria-live="polite">Showing the {{COUNT}} skills, most-starred first.</p>
+  </div>
+
+  <section class="wrap results" aria-label="Results">
+    <div class="grid" id="results">
+{{CARDS}}
+    </div>
+    <p class="more"><button type="button" id="more" class="btn" hidden>Show more</button></p>
+    <noscript><p class="note">Search and filters need JavaScript. The 24 most-starred skills are listed above; the full data is in <a href="data/meta.json">data/meta.json</a> and <a href="data/shards/0000.json">data/shards/</a>.</p></noscript>
+  </section>
+
+  <section class="wrap about" id="about">
+    <div>
+      <h2>How listings are found</h2>
+      <p>A crawler searches GitHub code search for files named SKILL.md in public repositories, a slice of file sizes at a time, and reads each file's front matter. It keeps only the skill name, a description cut to 200 characters, the repository, path, stars, license and last push date. Forks, archived repositories and files without a name and description are left out. The skill text itself is not copied here.</p>
+    </div>
+    <div>
+      <h2>What the flags mean</h2>
+      <p>While reading a SKILL.md, the crawler looks for a few risky patterns: a download piped into a shell, <code>eval</code>, long base64 blobs, <code>rm -rf</code>, and credential files or environment variables sent over the network. A flag means "read this part first". No flag does not mean a skill is safe. {{FLAGGED}} listings carry at least one flag.</p>
+    </div>
+    <div>
+      <h2>Remove a listing</h2>
+      <p>If you own a repository and want it out of the index, <a href="https://github.com/asimcreative/agent-skills-directory/issues/new?title=Remove+listing&amp;body=Repository+URL%3A+">open an issue</a> with the repository URL. It is removed and added to the exclude list, so the crawler skips it from then on.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p><strong>Listings link to their original authors. Skills are not reviewed by us; read a skill before you install it.</strong> To have a listing removed, <a href="https://github.com/asimcreative/agent-skills-directory/issues">open an issue</a>.</p>
+  <p>Code under the MIT license; each skill belongs to its author under its own license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. <a href="https://github.com/asimcreative/agent-skills-directory">Source code</a> · <a href="data/meta.json">Data</a> · <a href="llms.txt">llms.txt</a> · <a href="https://asimcreative.github.io/">All projects</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
