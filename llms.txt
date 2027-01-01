@@ -1,0 +1,23 @@
+# Agent Skills Directory
+
+> A searchable index of 108,387 public agent skills (SKILL.md files) in 35,752 GitHub repositories, updated 2027-01-01. Each listing links to the original author's repository. The skills are not copied, reviewed or endorsed here.
+
+Site: https://asimcreative.github.io/agent-skills-directory/
+Source: https://github.com/asimcreative/agent-skills-directory
+Owner: Muhammad Asim Saleem (https://www.asimsaleem.dev)
+
+## What a listing holds
+
+Skill name and description from the SKILL.md front matter (description cut to 200 characters), repository, file path, default branch, source URL, repository stars, license SPDX id, last push date, the date it was fetched, simple "review before installing" flags (curl piped to a shell, eval, base64 blobs, rm -rf, credential reads sent over the network) and whether the repository has a plugin marketplace file.
+
+## Data files
+
+- https://asimcreative.github.io/agent-skills-directory/data/meta.json: counts, update date, licenses, flag counts, number of shards
+- https://asimcreative.github.io/agent-skills-directory/data/shards/0000.json: listings 100 per file, most-starred first (0000, 0001, ...)
+- https://asimcreative.github.io/agent-skills-directory/data/cols.json: stars, last push day, license index and flag bits for every listing, in shard order
+- https://asimcreative.github.io/agent-skills-directory/data/search/<prefix>.json: token index, one file per two-letter token prefix
+
+## Notes
+
+- Flags come from simple text patterns. A skill without flags is not proven safe; read a skill before you install it.
+- To have a listing removed, open an issue at https://github.com/asimcreative/agent-skills-directory/issues with the repository URL.
