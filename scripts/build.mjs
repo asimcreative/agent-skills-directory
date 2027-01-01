@@ -11,7 +11,7 @@ import { FLAGS, MARKETPLACE_BIT, ROOT, SHARD_SIZE, SITE, REPO, bucketOf, card, f
 
 export { ROOT };
 const DATA = join(ROOT, 'data');
-export const STATIC_FILES = ['app.js', 'shared.mjs', 'style.css', 'social.png', 'robots.txt', '.nojekyll'];
+export const STATIC_FILES = ['app.js', 'shared.mjs', 'style.css', 'social.png', 'robots.txt', '.nojekyll', 'docs/demo.mp4', 'docs/poster.png'];
 
 // Listings from the shard files of a built site (used to restore the store from gh-pages and to test a built site).
 export function readShards(dir) {
