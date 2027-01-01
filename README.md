@@ -8,6 +8,8 @@ A searchable index of public agent skills (SKILL.md files) found on GitHub. It l
 
 **[Watch the demo video](https://asimcreative.github.io/agent-skills-directory/docs/demo.mp4)** (45 seconds, no sound, with subtitles)
 
+If the directory helps you find a skill, a ⭐ star on GitHub helps other people find it.
+
 Listings link to their original authors. Skills are not reviewed by us; read a skill before you install it.
 
 ## What it is
